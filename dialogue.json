@@ -1,0 +1,250 @@
+{
+  "police_warn": [
+    "I need you to calm things down.",
+    "Let's keep this sidewalk peaceful.",
+    "We can settle this without trouble."
+  ],
+  "police_witness": [
+    "I'm calling this in.",
+    "That needs an officer.",
+    "Someone's getting a call about this."
+  ],
+  "call_friends": [
+    "Hey, come hear this nonsense.",
+    "I need a second opinion over here.",
+    "My friend should see this."
+  ],
+  "bystander_watch": [
+    "This sidewalk got interesting.",
+    "Well, that's a scene.",
+    "I was just passing through."
+  ],
+  "bystander_film": [
+    "This is going in my camera roll.",
+    "Hang on, I need a better angle.",
+    "Nobody will believe this without video."
+  ],
+  "bystander_cheer": [
+    "This block never disappoints.",
+    "Well, somebody said it.",
+    "That's one way to settle a disagreement."
+  ],
+  "player_insult_repeat": [
+    "Still workshopping that comeback?",
+    "We're doing this again, apparently.",
+    "Same speech, different minute."
+  ],
+  "player_insult_hot": [
+    "That's a lot of energy for a Tuesday.",
+    "Take your time. The pavement isn't going anywhere.",
+    "You seem determined to have a day."
+  ],
+  "player_insult_hit": [
+    "Still got notes?",
+    "You done making speeches?",
+    "That didn't improve the conversation."
+  ],
+  "player_defuse_bump": [
+    "My bad. Didn't see you there.",
+    "Sorry about the collision. Moving on.",
+    "That was clumsy. We're good."
+  ],
+  "player_defuse_space": [
+    "Didn't mean to crowd you. I'll move.",
+    "Fair enough. More room coming up.",
+    "You can have the space. It's yours."
+  ],
+  "player_defuse_hit": [
+    "That got out of hand.",
+    "All right. Enough of that.",
+    "We can stop whenever."
+  ],
+  "player_insult": [
+    "Your vibe needs a parking ticket.",
+    "Did your attitude miss the bus?",
+    "That was a loud opinion for such a quiet thought.",
+    "Your comeback is still buffering.",
+    "You make small talk feel enormous.",
+    "Did you rehearse that in traffic?",
+    "Your sarcasm needs a tune-up.",
+    "That's a bold amount of confidence.",
+    "Your day seems sponsored by complaints.",
+    "You look ready to argue with a mailbox.",
+    "Cool story. Needs an ending.",
+    "You rehearse that at the light?",
+    "Anyway, that's enough from you.",
+    "Your attitude missed its exit.",
+    "That sounded better in your head.",
+    "A lot of noise for a small point.",
+    "Take your time. Find the joke.",
+    "Your comeback took the scenic route.",
+    "You're arguing with the pavement now.",
+    "That opinion needs a nap."
+  ],
+  "player_defuse": [
+    "Sorry, let's call that a misunderstanding.",
+    "My bad. The sidewalk has enough drama.",
+    "Let's save our energy for the crosswalk.",
+    "No hard feelings. Soft feelings only.",
+    "I came in too hot. Sorry.",
+    "Truce? I haven't had my snack yet.",
+    "Let's rewind the last ten seconds.",
+    "Fair enough. I'll give you some room.",
+    "Sorry. My brain took a wrong turn.",
+    "We can both win by leaving this conversation.",
+    "You good? We're fine.",
+    "My mistake. Moving on.",
+    "Fair enough. Take your time.",
+    "Anyway, no problem.",
+    "Didn't mean to crowd you.",
+    "Let's not make a day of it.",
+    "Sure. I'll give you room.",
+    "You're right. My bad.",
+    "We can leave it there.",
+    "No issue. I'm going."
+  ],
+  "stare": [
+    "You're standing in my personal weather.",
+    "Is this a queue? I didn't order one.",
+    "Can I help you locate a different spot?",
+    "This sidewalk has other pixels.",
+    "That's a surprisingly committed stare.",
+    "Are you waiting for a loading screen?",
+    "The view is better two steps away.",
+    "We're sharing an unusual amount of air.",
+    "This is getting aggressively awkward.",
+    "Is there a reason we're forming a statue?"
+  ],
+  "close_insult": [
+    "Back off, you walking interruption.",
+    "Take a step back, captain awkward.",
+    "Move along. You're blocking my mood.",
+    "Give me space, discount detective.",
+    "Go loiter somewhere with vacancies.",
+    "Back up before this becomes a meeting.",
+    "Your standing skills need work. Move.",
+    "Shoo. Your silence is too loud.",
+    "Step away, sidewalk ornament.",
+    "Find a new hobby. This one's taken."
+  ],
+  "shove": [
+    "I asked for room. Here's a reminder.",
+    "You had several chances to move.",
+    "That's it. Sidewalk meeting adjourned.",
+    "Consider this a strongly worded nudge.",
+    "We're done playing the staring game.",
+    "Your lease on my space just expired.",
+    "Out of my bubble, immediately.",
+    "I warned you with my whole face.",
+    "This conversation just changed lanes.",
+    "You really picked the wrong patch of pavement."
+  ],
+  "ambient": [
+    "Nice outfit. Was the theme indecision?",
+    "I'm filming this extremely suspicious walking.",
+    "Hey! Your shoelaces look overconfident!",
+    "That's quite a way to use a sidewalk.",
+    "I'm recording. Try looking less ordinary.",
+    "Someone tell that walk to pick a lane.",
+    "I have seen more decisive seagulls.",
+    "Hey, is that your final walking speed?",
+    "This block has standards. Flexible ones.",
+    "The sidewalk called. It wants a review."
+  ],
+  "attack": [
+    "That's for the attitude!",
+    "Put that in your review!",
+    "This is a very negative interaction!",
+    "I'm making a point. Several, actually.",
+    "Consider the message delivered!",
+    "Bad choice of sidewalk!",
+    "You started a whole situation!",
+    "Now who's buffering?",
+    "I am extremely inconvenienced!",
+    "This is going in my complaint!"
+  ],
+  "punched": [
+    "Oh, we're doing this now!",
+    "That was a terrible introduction!",
+    "You just voided the truce!",
+    "I'm returning that immediately!",
+    "Congratulations, you've made a problem!",
+    "That was not on the itinerary!",
+    "Nobody asked for that!",
+    "That's a one-star greeting!",
+    "I'm filing a hands-on complaint!",
+    "Well, now I'm annoyed!"
+  ],
+  "insult_reply": [
+    "Big talk for someone using that sentence.",
+    "Did you rent that comeback by the hour?",
+    "I've heard sharper remarks from a napkin.",
+    "Your opinion arrived without a receipt.",
+    "Take that joke back to the workshop.",
+    "That insult needs a second draft.",
+    "I'm not arguing with your first thought.",
+    "Try again when your wit gets here.",
+    "Was that the premium version?",
+    "You call that a comeback? Call it back."
+  ],
+  "no_defuse": [
+    "You hit me. The apology window is closed.",
+    "Too late for a polite edit.",
+    "You don't get to undo that with a joke.",
+    "Nope. You already chose the loud option.",
+    "That ship sailed with my patience.",
+    "Save the speech. You threw the punch.",
+    "The time for manners was before that.",
+    "I'm not buying the instant apology.",
+    "You can't return that punch for store credit.",
+    "We passed the talking exit."
+  ],
+  "defuse_fail": [
+    "Not now. I'm still furious.",
+    "That joke missed the exit.",
+    "You'll need a better speech than that.",
+    "I'm too annoyed for your diplomacy.",
+    "That apology is stuck in traffic.",
+    "My patience is currently unavailable.",
+    "No deal. I'm still mad.",
+    "I'm not ready to hear the funny version.",
+    "Your truce application was rejected.",
+    "The complaint department is closed."
+  ],
+  "defuse_ok": [
+    "Fine. Let's call it even.",
+    "All right. Give me some room.",
+    "Okay, but watch your step.",
+    "Truce. This sidewalk is dramatic enough.",
+    "Fine. My schedule is busy anyway.",
+    "All right. Let's not make it a whole thing.",
+    "Accepted. Don't make me regret it.",
+    "Okay. We can both be elsewhere.",
+    "Fair enough. Carry on.",
+    "Deal. I have errands to exaggerate."
+  ],
+  "bump": [
+    "Watch it! This is a sidewalk, not bumper cars.",
+    "Hey! I was using that space.",
+    "Excuse you! Pay attention.",
+    "Do you always navigate by impact?",
+    "That was my walking lane!",
+    "Try looking where you're going!",
+    "I'm charging rent for that collision.",
+    "You just interrupted my perfectly good walk.",
+    "Watch the traffic, pavement pilot!",
+    "That bump gets a terrible review."
+  ],
+  "bump_fast": [
+    "Slow down! This isn't a racetrack.",
+    "You sprint into everyone like that?",
+    "Hey! Take your turbo mode elsewhere!",
+    "That was a full-speed bad decision!",
+    "The sidewalk has a speed limit now!",
+    "You're going to hear about that!",
+    "Did the pavement challenge you to a race?",
+    "Try brakes before introductions!",
+    "That collision had unnecessary enthusiasm!",
+    "You nearly made me spill my attitude!"
+  ]
+}

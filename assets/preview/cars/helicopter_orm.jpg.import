@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://brbjmr5ekcm15"
+path="res://.godot/imported/helicopter_orm.jpg-11413aa924a9c80939ea2e95d8aad802.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "d9be77066754d802014af8a53ba8cfac"
+}
+
+[deps]
+
+source_file="res://assets/preview/cars/helicopter_orm.jpg"
+dest_files=["res://.godot/imported/helicopter_orm.jpg-11413aa924a9c80939ea2e95d8aad802.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1
