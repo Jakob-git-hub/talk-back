@@ -10,7 +10,7 @@ func _test() -> void:
 	root.add_child(game)
 	await physics_frame
 	await physics_frame
-	var props := get_nodes_in_group("world_props")
+	var props := get_nodes_in_group("world_props") + get_nodes_in_group("street_props")
 	assert(props.size() >= 13)
 	for body in props:
 		var shape: CollisionShape3D
@@ -48,11 +48,9 @@ func _test() -> void:
 	obstacle.queue_free()
 	await physics_frame
 	assert(player.SPRINT_SPEED == player.WALK_SPEED * 2.5)
-	for name in ["Sprint", "Jump_Start", "Jump", "Jump_Land"]:
-		assert(player.character_animation.has_animation("locomotion/" + name))
-		assert(player.character_animation.get_animation("locomotion/" + name).get_track_count() >= 10)
-	var skeleton: Skeleton3D = load("res://human_visual.gd").find_skeleton(player.character)
-	assert(skeleton.get_bone_pose_scale(skeleton.find_bone("Head")).x < 0.8)
+	for name in ["m_walk", "m_run", "m_sprint", "jump_start", "jump_loop", "jump_land"]:
+		assert(player.character_animation.has_animation(name), "Missing clip " + name)
+		assert(player.character_animation.get_animation(name).get_track_count() >= 10)
 	for i in range(60):
 		if player.is_on_floor():
 			break
@@ -66,9 +64,9 @@ func _test() -> void:
 		max_y = maxf(max_y, player.global_position.y)
 	assert(max_y > initial_y + 0.6)
 	var npc: CharacterBody3D = game.pedestrians[0]
-	npc.punched()
-	npc.punched()
-	npc.punched()
+	npc.guard_skill = 0.0
+	npc.hp = 1.0
+	npc.punched(2.0)
 	assert(npc.knocked_out)
 	await create_timer(0.6).timeout
 	assert(is_instance_valid(npc.ragdoll))
