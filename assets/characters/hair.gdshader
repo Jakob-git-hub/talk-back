@@ -11,5 +11,5 @@ void fragment() {
 	ALPHA_SCISSOR_THRESHOLD = 0.42;
 	ROUGHNESS = 0.62;
 	SPECULAR = 0.35;
-	EMISSION = vec3(1.0, 0.86, 0.7) * flash * 0.55;
+	EMISSION = vec3(1.0, 0.86, 0.7) * flash * 0.10;
 }

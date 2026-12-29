@@ -127,6 +127,7 @@ static func box_shape(size: Vector3) -> BoxShape3D:
 ## Static body with one box, registered as an obstacle.
 static func solid(parent: Node3D, box: AABB, group: String = "world_props") -> StaticBody3D:
 	var body := StaticBody3D.new()
+	body.collision_layer = 3 # 1: everything solid, 2: also stops the camera
 	add_box(body, box)
 	parent.add_child(body)
 	body.add_to_group(group)

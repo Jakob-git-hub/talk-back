@@ -22,6 +22,7 @@ var desired := {}
 var skyline := {}
 var skyline_queue: Array[Vector2i] = []
 var waiting: Array[Vector2i] = []
+var arrivals: Array = [] # people still to be placed: [key, index]
 var worker: Thread
 var worker_key := Vector2i.ZERO
 var update_time := 0.0
@@ -68,7 +69,12 @@ func _process(delta: float) -> void:
 					push_error("Could not start city generation thread: %s" % error)
 					worker = null
 				break
-	for i in mini(3, skyline_queue.size()):
+	# One person or one distant block per frame keeps every frame short.
+	if not arrivals.is_empty():
+		var entry: Array = arrivals.pop_front()
+		if chunks.has(entry[0]):
+			_add_person(entry[0], entry[1])
+	elif not skyline_queue.is_empty():
 		_add_skyline(skyline_queue.pop_front())
 
 
@@ -189,21 +195,29 @@ func _create_chunk(data: Dictionary, meshes: Dictionary = {}) -> void:
 	game.add_child(chunk)
 	chunk.position = _position_of(key)
 	chunks[key] = chunk
+	data = data.duplicate()
 	plans[key] = data
-	var seats := _fill(chunk, data, meshes if not meshes.is_empty() else CityBuilder.mesh(data))
+	data.seat_nodes = _fill(chunk, data, meshes if not meshes.is_empty() else CityBuilder.mesh(data))
 	_show_skyline(key, false)
-	var people: Array = []
+	chunk_people[key] = []
 	for i in data.crowd.size():
-		var id := _person_id(key, i)
-		var npc: CharacterBody3D = game.spawn_pedestrian(chunk.global_position + data.crowd[i], id, chunk.global_position)
-		npc.home_key = key
-		if memories.has(id):
-			npc.restore_memory(memories[id])
-		people.append(npc)
-	for i in mini(seats.size(), 2):
-		if not people[i].fighting:
-			people[i].sit_at(seats[i], 0)
-	chunk_people[key] = people
+		if meshes.is_empty():
+			_add_person(key, i)
+		else:
+			arrivals.append([key, i])
+
+
+func _add_person(key: Vector2i, index: int) -> void:
+	var data: Dictionary = plans[key]
+	var center: Vector3 = chunks[key].global_position
+	var id := _person_id(key, index)
+	var npc: CharacterBody3D = game.spawn_pedestrian(center + data.crowd[index], id, center)
+	npc.home_key = key
+	if memories.has(id):
+		npc.restore_memory(memories[id])
+	chunk_people[key].append(npc)
+	if index < mini(data.seat_nodes.size(), 2) and not npc.fighting:
+		npc.sit_at(data.seat_nodes[index], 0)
 
 
 ## Everything that belongs to a chunk except its people. Returns the seats.
@@ -234,6 +248,7 @@ func _fill(chunk: Node3D, data: Dictionary, meshes: Dictionary) -> Array:
 		chunk.add_child(node)
 	var body := StaticBody3D.new()
 	chunk.add_child(body)
+	body.collision_layer = 3
 	body.add_to_group("street_props")
 	for prop in data.props:
 		var box := World.place(chunk, prop[0], prop[1], prop[2], prop[3])

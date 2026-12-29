@@ -9,7 +9,7 @@ const SIMULATED := [
 
 ## These overlap at the joints and must not push each other apart.
 const CORE := ["Body", "Abdomen", "Chest", "Torso", "Neck", "Head", "Shoulder", "UpperArm", "UpperLeg"]
-const RADII := {"Body": 0.13, "Abdomen": 0.13, "Chest": 0.13, "Torso": 0.14, "Neck": 0.06, "Head": 0.10, "Shoulder": 0.06, "UpperArm": 0.055, "LowerArm": 0.05, "Fist": 0.045, "UpperLeg": 0.085, "LowerLeg": 0.06}
+const RADII := {"Body": 0.13, "Abdomen": 0.13, "Chest": 0.13, "Torso": 0.14, "Neck": 0.06, "Head": 0.095, "Shoulder": 0.06, "UpperArm": 0.055, "LowerArm": 0.05, "Fist": 0.045, "UpperLeg": 0.085, "LowerLeg": 0.06}
 const SWING := {"Abdomen": 18.0, "Chest": 18.0, "Torso": 18.0, "Neck": 25.0, "Head": 25.0, "Shoulder": 12.0, "UpperArm": 75.0, "LowerArm": 60.0, "Fist": 30.0, "UpperLeg": 55.0, "LowerLeg": 55.0}
 
 
@@ -31,8 +31,9 @@ static func create(skeleton: Skeleton3D, actor: PhysicsBody3D) -> PhysicalBoneSi
 			if length > longest:
 				longest = length
 				child = candidate
-		var direction := Vector3.UP * 0.2 if child < 0 else skeleton.get_bone_rest(child).origin
-		longest = maxf(longest, 0.09) if child >= 0 else 0.2
+		# Bones of this rig point along their own X axis; the head has no child to aim at.
+		var direction := Vector3.RIGHT * 0.22 if child < 0 else skeleton.get_bone_rest(child).origin
+		longest = maxf(longest, 0.09) if child >= 0 else 0.22
 		var up := Vector3.UP
 		if up.cross(direction).length_squared() < 0.000000001:
 			up = Vector3.FORWARD

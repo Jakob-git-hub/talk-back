@@ -35,6 +35,7 @@ func _test() -> void:
 	assert(not wall_hit.is_empty() and wall_hit.collider.is_in_group("world_props"))
 	assert(player.spring_arm is SpringArm3D)
 	var obstacle := StaticBody3D.new()
+	obstacle.collision_layer = 1 # like a passer-by: the camera ignores it
 	game.add_child(obstacle)
 	obstacle.global_position = player.spring_arm.global_position + player.spring_arm.global_basis.z * 1.4
 	var obstacle_shape := CollisionShape3D.new()
@@ -42,6 +43,10 @@ func _test() -> void:
 	obstacle_box.size = Vector3(3.0, 3.0, 0.3)
 	obstacle_shape.shape = obstacle_box
 	obstacle.add_child(obstacle_shape)
+	for i in range(3):
+		await physics_frame
+	assert(player.spring_arm.get_hit_length() > player.spring_arm.spring_length - 0.2)
+	obstacle.collision_layer = 3
 	for i in range(3):
 		await physics_frame
 	assert(player.spring_arm.get_hit_length() < player.spring_arm.spring_length - 0.2)

@@ -51,14 +51,26 @@ func _test() -> void:
 	assert(moved > game.pedestrians.size() / 2)
 	# A timid person runs from a beating, a skilled one dodges or blocks.
 	var timid: CharacterBody3D = game.pedestrians[30]
+	for npc in game.pedestrians:
+		if npc != timid and npc.global_position.distance_to(game.player.global_position) < 14.0:
+			npc.leave_seat()
+			npc.set_physics_process(false)
+			npc.global_position = Vector3(27, 0.12, 27)
+	for car in game.traffic.cars:
+		car.body.global_position = Vector3(0, -50, 0)
+	game.traffic.set_physics_process(false)
+	# Something as wide as a parked car stands right behind them.
+	game.player.global_position = Vector3(0, 0.05, 25)
+	var wreck: StaticBody3D = game.city.World.solid(game, AABB(Vector3(-2.3, 0, 21.0), Vector3(4.6, 1.5, 1.8)))
 	timid.global_position = game.player.global_position + Vector3(0, 0, -1.4)
 	timid.courage = 0.6
 	timid.hp = 2.0
 	timid.punched(1.0, "hit_front")
 	assert(timid.fleeing > 0.0)
-	for i in 150:
+	for i in 240:
 		await physics_frame
 	assert(timid.global_position.distance_to(game.player.global_position) > 5.0, "Fleeing should gain distance")
+	wreck.queue_free()
 	var fighter: CharacterBody3D = game.pedestrians[31]
 	fighter.global_position = game.player.global_position + Vector3(0, 0, -1.4)
 	fighter.fighting = true

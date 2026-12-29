@@ -249,6 +249,7 @@ func _make(kind: String, paint: Color) -> Car:
 	car.cruise = random.randf_range(7.5, 10.5)
 	car.body = AnimatableBody3D.new()
 	car.body.sync_to_physics = false
+	car.body.collision_layer = 3
 	add_child(car.body)
 	car.model = World.car(car.body, kind, Vector3.ZERO, 0.0, paint)
 	car.model.visibility_range_end = 0.0

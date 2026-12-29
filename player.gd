@@ -81,6 +81,7 @@ func _ready() -> void:
 	spring_arm.rotation.x = -0.12
 	spring_arm.spring_length = 3.4
 	spring_arm.margin = 0.05
+	spring_arm.collision_mask = 2 # walls and vehicles; people fade out instead
 	var camera_shape := SphereShape3D.new()
 	camera_shape.radius = 0.2
 	spring_arm.shape = camera_shape

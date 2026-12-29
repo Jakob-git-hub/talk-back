@@ -21,5 +21,5 @@ void fragment() {
 	NORMAL_MAP_DEPTH = 0.9;
 	ROUGHNESS = mix(0.86, 0.58, head);
 	SPECULAR = mix(0.3, 0.42, head);
-	EMISSION = vec3(1.0, 0.86, 0.7) * flash * 0.55;
+	EMISSION = vec3(1.0, 0.86, 0.7) * flash * 0.10;
 }
